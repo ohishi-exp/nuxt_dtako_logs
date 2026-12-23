@@ -14,12 +14,13 @@ rust-alc-api#434 step 3) 経由で叩く。gRPC / cf-grpc-proxy は過去の実�
 | `pages/tickets/*.vue` | dtako 起票 (tickets) 管理 |
 | `composables/useDtakologs.ts` | 運行ログ (日次バッチ CSV 由来) の取得 |
 | `server/api/proxy/[...path].ts` | `/api/proxy/*` → auth-worker `/alc-proxy/*` |
+| `server/middleware/00.legacy-host.ts` | 旧ドメイン `ohishi2.mtamaramu.com` の画面を `dtako-logs.ippoan.org` へ 302 (`/api/` は除く) |
 | `server/middleware/auth.ts` | 未認証時 auth-worker ログイン画面へリダイレクト |
 
 ## デプロイ
 
 single-env (staging = prod)。`dtako-logs.ippoan.org` (主) / `ohishi2.mtamaramu.com`
-(互換) の2ドメインに同じ worker を配信。PR merge / tag push どちらも `wrangler deploy`。
+(旧、画面は主へ転送) の2ドメインに同じ worker を配信。PR merge / tag push どちらも `wrangler deploy`。
 
 ## 環境変数・binding (`wrangler.toml`)
 
